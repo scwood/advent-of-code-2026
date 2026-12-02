@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 function main(argv: string[]): void {
   const inputFilePath = argv[2];
   if (!inputFilePath) {
-    console.error(`Error: input file is required`);
+    console.error("Error: input file is required");
     process.exitCode = 1;
     return;
   }
@@ -16,16 +16,17 @@ function main(argv: string[]): void {
     const id = parseInt(idString);
     counts.set(id, (counts.get(id) ?? 0) + 1);
   }
-  const sorted = counts
+
+  const sortedCounts = counts
     .entries()
     .toArray()
     .sort((a, b) => b[1] - a[1]);
 
-  let result = 1;
-  for (let i = 0; i < 3; i++) {
-    const id = sorted[i]?.[0] ?? 0;
-    result *= id;
-  }
+  const result = sortedCounts
+    .slice(0, 3)
+    .map(([id]) => id)
+    .reduce((product, id) => product * id, 1);
+
   console.log(result);
 }
 

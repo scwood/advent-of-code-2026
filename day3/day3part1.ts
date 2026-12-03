@@ -20,8 +20,8 @@ function main(argv: string[]): void {
       if (grid[y]?.[x] === "#") {
         for (let x2 = x + 1; x2 < lineLength; x2++) {
           if (grid[y]?.[x2] === "#") {
-            const distance = x2 - x;
-            const y2 = y + distance;
+            const sideLength = x2 - x;
+            const y2 = y + sideLength;
             if (grid[y2]?.[x] === "#" && grid[y2]?.[x2] === "#") {
               numberOfSquares += 1;
             }
